@@ -1,0 +1,25 @@
+# Propone, una vez por mes, las actualizaciones de dependencias y de las GitHub Actions.
+# Las de npm se agrupan (minor + patch) para no recibir un pull request por paquete.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: npm
+    directory: /taskflow
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /vue-concepts-lab
+    schedule:
+      interval: monthly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

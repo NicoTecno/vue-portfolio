@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="TaskFlow: tablero Kanban hecho con Vue 3, TypeScript, Pinia y Vue Router." />
+    <title>TaskFlow</title>
+
+    <!--
+      Evita el «flash» de tema equivocado: aplica el tema guardado ANTES del primer pintado,
+      sin esperar a que cargue la app. (La clave es config.storageKeys.ui.)
+    -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('taskflow:ui') || 'null')
+        var preference = saved && saved.theme
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        var dark = preference === 'dark' || (preference !== 'light' && systemDark)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      } catch (error) {
+        /* sin localStorage: la app aplica el tema al arrancar */
+      }
+    </script>
+
+    <style>
+      /* Pantalla de arranque: se ve mientras se descarga el JS y se valida la sesión. */
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        color: #1b1f29;
+        background: #f5f6f8;
+      }
+      :root[data-theme='dark'] body {
+        color: #e8ebf1;
+        background: #0e1117;
+      }
+      .boot {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        align-content: center;
+        gap: 1rem;
+      }
+      .boot__spinner {
+        width: 2rem;
+        height: 2rem;
+        border: 3px solid currentcolor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="boot" role="status">
+        <div class="boot__spinner" aria-hidden="true"></div>
+        <p>Cargando TaskFlow…</p>
+      </div>
+    </div>
+    <noscript>TaskFlow necesita JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

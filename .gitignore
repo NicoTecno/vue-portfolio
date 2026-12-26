@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+# Borradores de README sin valor para el repo
+Readmes/
+
+*.db
+*.sqlite
+*.pem
+*.key
+*serviceAccount*.json
+*adminsdk*.json
+local.properties
+.claude/

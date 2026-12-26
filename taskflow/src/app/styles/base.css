@@ -1,0 +1,210 @@
+/*
+ * Estilos globales mínimos: reset, tipografía y las pocas clases compartidas por varios componentes
+ * (`.field*` de los controles de formulario, `.page*` de las pantallas, `.panel`, `.visually-hidden`).
+ * Todo lo demás vive en el bloque <style scoped> de cada componente.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+code {
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Foco visible por defecto; los componentes que dibujan su propio anillo lo reemplazan. */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Solo para lectores de pantalla (y para la tecla Tab: no usar con contenido que deba verse). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────── Controles de formulario (BaseInput / BaseSelect) ───────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field__control {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+textarea.field__control {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.field__control:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.field__control[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.field__control:disabled,
+.field__control[readonly] {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+}
+
+.field__hint,
+.field__error {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.field__hint {
+  color: var(--color-text-muted);
+}
+
+.field__error {
+  color: var(--color-danger);
+}
+
+.base-icon {
+  flex: none;
+  vertical-align: middle;
+}
+
+/* ───────────── Estructura de pantallas ───────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.page__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.page__title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.page__subtitle {
+  max-width: 60ch;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.panel {
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.panel__title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+}
+
+.panel__hint {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* Un enlace con aspecto de botón primario (para acciones que navegan). */
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  color: var(--color-on-primary);
+  text-decoration: none;
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.button-link:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Respeta a quien pidió menos animación en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,65 @@
+# Verifica los dos proyectos del portfolio en cada push a main y en cada pull request.
+#
+# Si publicás un proyecto en su propio repositorio, copiá este archivo a ese repo y quitá la
+# matriz (`strategy`) y el `working-directory`.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verificar ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [vue-concepts-lab, taskflow]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # Con package-lock.json se cachea npm; sin él (antes del primer commit del lockfile) no.
+          cache: "${{ hashFiles(format('{0}/package-lock.json', matrix.project)) != '' && 'npm' || '' }}"
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+
+      - name: Instalar dependencias
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Lint (ESLint)
+        run: npm run lint:check
+
+      - name: Formato (Prettier)
+        run: npm run format:check
+
+      - name: Tipos (vue-tsc)
+        run: npm run type-check
+
+      - name: Tests (Vitest)
+        run: npm test
+
+      - name: Build de producción
+        run: npm run build-only
