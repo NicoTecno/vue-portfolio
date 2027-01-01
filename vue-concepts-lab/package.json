@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@types/jsdom": "^21.1.7",
-    "@types/node": "^22.15.0",
+    "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.0.0",
     "@vitest/eslint-plugin": "~1.1.44",
     "@vue/eslint-config-prettier": "^10.2.0",
